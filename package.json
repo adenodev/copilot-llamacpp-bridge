@@ -1,0 +1,91 @@
+{
+  "name": "llama-cpp-vscode-provider",
+  "displayName": "Llama.cpp Chat Provider",
+  "description": "Use llama.cpp models directly in VS Code Copilot Chat",
+  "version": "0.1.0",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "categories": [
+    "AI",
+    "Chat"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languageModelChatProviders": [
+      {
+        "vendor": "llama-cpp-provider",
+        "displayName": "Llama.cpp",
+        "managementCommand": "llama-cpp-provider.manage"
+      }
+    ],
+    "commands": [
+      {
+        "command": "llama-cpp-provider.manage",
+        "title": "Manage Llama.cpp Provider",
+        "category": "Llama.cpp"
+      }
+    ],
+    "configuration": {
+      "title": "Llama.cpp Provider",
+      "properties": {
+        "llamaCpp.baseUrl": {
+          "type": "string",
+          "default": "http://localhost:8080",
+          "description": "Base URL of your llama.cpp server (e.g., http://localhost:8080)"
+        },
+        "llamaCpp.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API key if your server requires authentication"
+        },
+        "llamaCpp.modelName": {
+          "type": "string",
+          "default": "llama",
+          "description": "Model name to use on the server"
+        },
+        "llamaCpp.defaultMaxInputTokens": {
+          "type": "number",
+          "default": 8192,
+          "description": "Maximum input tokens for the model"
+        },
+        "llamaCpp.defaultMaxOutputTokens": {
+          "type": "number",
+          "default": 4096,
+          "description": "Maximum output tokens for the model"
+        },
+        "llamaCpp.temperature": {
+          "type": "number",
+          "default": 0.7,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Temperature for generation"
+        },
+        "llamaCpp.topP": {
+          "type": "number",
+          "default": 0.95,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Top-p sampling parameter"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.103.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {}
+}
